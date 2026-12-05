@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Embleme from '../components/Embleme.astro';
 import { url } from '../lib/url';
 import { site } from '../lib/site';
-import { bureau, quetes } from '../lib/guilde';
+import { acolytes, bureau, quetes } from '../lib/guilde';
 
 // Documents officiels : déposer les PDF dans public/documents/ avec ces noms de fichier.
 // Tant qu'un fichier est absent, la page affiche « bientôt disponible ».
@@ -29,25 +29,34 @@ const documents = [
 						))
 					}
 				</ul>
-				<h3>Les membres fondateurs</h3>
-				<ul class="membres">
-					{
-						bureau.map(({ embleme, croise, prenom, titre, texte }) => (
-							<li>
-								<p class="embleme-membre" aria-hidden="true">
-									{croise ? (
-										<span class="croise"><span>{embleme}</span><span>{embleme}</span></span>
-									) : (
-										embleme
-									)}
-								</p>
-								<p class="nom"><strong>{prenom}</strong></p>
-								<p class="titre-membre">{titre}</p>
-								<p>{texte}</p>
-							</li>
-						))
-					}
-				</ul>
+				{
+					[
+						{ intitule: 'Les membres fondateurs', membres: bureau, classe: '' },
+						{ intitule: 'Nos plus fidèles acolytes', membres: acolytes, classe: 'acolytes' },
+					].map(({ intitule, membres, classe }) => (
+						<>
+							<h3>{intitule}</h3>
+							<ul class:list={['membres', classe]}>
+								{
+									membres.map(({ embleme, croise, prenom, titre, texte }) => (
+										<li>
+											<p class="embleme-membre" aria-hidden="true">
+												{croise ? (
+													<span class="croise"><span>{embleme}</span><span>{embleme}</span></span>
+												) : (
+													embleme
+												)}
+											</p>
+											<p class="nom"><strong>{prenom}</strong></p>
+											<p class="titre-membre">{titre}</p>
+											<p>{texte}</p>
+										</li>
+									))
+								}
+							</ul>
+						</>
+					))
+				}
 			</section>
 
 			<section class="carte colonne">
@@ -133,6 +142,7 @@ const documents = [
 
 	h3 {
 		margin: 1.25rem 0 0.4rem;
+		text-align: center;
 	}
 
 	ul.objet {
@@ -183,6 +193,11 @@ const documents = [
 	@media (min-width: 64rem) {
 		.membres {
 			grid-template-columns: repeat(4, 1fr);
+		}
+
+		/* Les acolytes : deux fiches réparties sur toute la largeur */
+		.acolytes {
+			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 

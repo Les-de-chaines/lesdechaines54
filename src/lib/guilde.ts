@@ -39,3 +39,21 @@ export const bureau: { embleme: string; croise?: boolean; prenom: string; titre:
 			"Némésis du Pinceau de l'Empereur, il affronte ses adversaires avec ses Nécrons\u00a0: immortels, mais jamais aidés par les dés. Gamer entre deux batailles, il a une arme secrète\u00a0: sa tchatche. Il vous convaincra de rejouer une partie avant que vous ayez fini de ranger.",
 	},
 ];
+
+// Nos plus fidèles acolytes : pas fondateurs, mais toujours là
+export const acolytes: typeof bureau = [
+	{
+		embleme: '🏈',
+		prenom: 'Matthieu',
+		titre: 'Viking du Blood Bowl',
+		texte:
+			"Quête principale\u00a0: terminer enfin une équipe de Blood Bowl. Tel un vrai coach, il les collectionne depuis quatre ans… sans en avoir fini une seule. Fan des Nordiques, seul à trouver le short agréable par -5\u00a0°C, il protège ses jeux sous sleeves comme des reliques. Son talon d'Achille\u00a0? Le temps\u00a0: trois heures pour une partie d'une heure. Ses figurines seront peut-être peintes avant le coup de sifflet final\u00a0!",
+	},
+	{
+		embleme: '🧸',
+		prenom: 'Jessica',
+		titre: 'Fée des petits joueurs',
+		texte:
+			"Dynamique, bavarde et toujours prête à lancer une partie, elle a le feeling avec les enfants et sait embarquer tout le monde dans l'aventure. Son point faible\u00a0: jeter un jeu. Impossible\u00a0! Chaque boîte mérite de vivre, même si elle n'a pas vu la table depuis dix ans. Son autre particularité\u00a0: un genou autodidacte qui semble parfois jouer sa propre partie. Mais rien ne l'arrête\u00a0: elle est toujours partante pour une nouvelle aventure ludique\u00a0!",
+	},
+];
