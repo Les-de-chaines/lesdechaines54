@@ -108,7 +108,8 @@ const { rue, codePostal, ville } = site.adresse;
 				{
 					vacancesDuMois.map(({ nom, mention }) => (
 						<p class="note-vacances">
-							<span class="pastille-vacances" /> {nom} : {mention.toLowerCase()}
+							<span class="pastille-vacances" /> {nom}
+							{mention && <> : {mention.toLowerCase()}</>}
 						</p>
 					))
 				}

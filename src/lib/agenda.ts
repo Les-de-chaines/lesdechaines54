@@ -26,10 +26,11 @@ const precisions: [RegExp, string][] = [
 
 /**
  * Vacances scolaires (zone B, académie de Nancy-Metz), dates incluses : sur l'affiche, ces jours sont teintés
- * et un ruban annonce `mention` sur la première semaine de vacances encore sans créneau.
+ * et, tant que `mention` est renseignée (« Planning à venir »), un ruban l'annonce sur la première semaine de vacances
+ * encore sans créneau. Une fois le planning des vacances saisi dans l'agenda Google, retirer `mention`.
  */
-export const vacances: { nom: string; emoji: string; debut: string; fin: string; mention: string }[] = [
-	{ nom: 'Vacances de Noël', emoji: '🎄', debut: '2026-12-19', fin: '2027-01-03', mention: 'Planning à venir' },
+export const vacances: { nom: string; emoji: string; debut: string; fin: string; mention?: string }[] = [
+	{ nom: 'Vacances de Noël', emoji: '🎄', debut: '2026-12-19', fin: '2027-01-03' },
 ];
 
 export interface Creneau {
@@ -269,6 +270,7 @@ export async function moisAgenda(mois: string) {
 		jour ? vacances.find((v) => v.debut <= dateDuJour(jour) && dateDuJour(jour) <= v.fin) : undefined;
 	const vacancesDuMois = vacances.filter((v) => cases.some((jour) => periode(jour) === v));
 	const rubans = vacancesDuMois.flatMap((v) => {
+		if (!v.mention) return [];
 		const semaine = Array.from({ length: semaines }, (_, i) => cases.slice(i * 7, i * 7 + 7)).findIndex(
 			(jours) => jours.every((jour) => !jour || (periode(jour) === v && !parJour.has(jour))) && jours.some((jour) => jour),
 		);

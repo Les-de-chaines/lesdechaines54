@@ -43,7 +43,8 @@ const nom = (c: Creneau) => c.activites.map((a) => (a === 'special' ? '' : activ
 					{vacancesDuMois.map((v) => (
 						<p class="annonce-vacances">
 							<span>{v.emoji}</span>
-							<strong>{v.nom}</strong> du {dateCourte(v.debut)} au {dateCourte(v.fin)}&nbsp;: {v.mention.toLowerCase()}&nbsp;!
+							<strong>{v.nom}</strong> du {dateCourte(v.debut)} au {dateCourte(v.fin)}
+							{v.mention && <>&nbsp;: {v.mention.toLowerCase()}&nbsp;!</>}
 						</p>
 					))}
 
